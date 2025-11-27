@@ -1,0 +1,75 @@
+{% extends "baseCMS.html" %}
+{% block title %}Edit Athlete{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-warning text-dark fw-bold">
+      ✏️ Edit Athlete — {{ athlete.name }}
+    </div>
+    <div class="card-body">
+      <form method="POST" action="{{ url_for('athletes.edit_athlete', athlete_id=athlete.id) }}" enctype="multipart/form-data">
+        <!-- Full Name -->
+        <div class="mb-3">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" id="name" name="name" class="form-control" value="{{ athlete.name }}" required>
+        </div>
+
+        <!-- Sport -->
+        <div class="mb-3">
+          <label for="sport" class="form-label">Sport</label>
+          <select id="sport" name="sport" class="form-select" required>
+            <option value="">-- Select Sport --</option>
+            <option value="BJJ" {% if athlete.sport == "BJJ" %}selected{% endif %}>Brazilian Jiu-Jitsu</option>
+            <option value="Wrestling" {% if athlete.sport == "Wrestling" %}selected{% endif %}>Wrestling</option>
+            <option value="Judo" {% if athlete.sport == "Judo" %}selected{% endif %}>Judo</option>
+            <option value="Other" {% if athlete.sport == "Other" %}selected{% endif %}>Other</option>
+          </select>
+        </div>
+
+        <!-- Weight -->
+        <div class="mb-3">
+          <label for="weight" class="form-label">Weight (kg)</label>
+          <input type="number" step="0.1" id="weight" name="weight" class="form-control" value="{{ athlete.weight }}" required>
+        </div>
+
+        <!-- Level / Belt -->
+        <div class="mb-3">
+          <label for="belt_or_award" class="form-label">Level / Belt</label>
+          <input type="text" id="belt_or_award" name="belt_or_award" class="form-control" value="{{ athlete.belt_or_award }}">
+        </div>
+
+        <!-- Club -->
+        <div class="mb-3">
+          <label for="club" class="form-label">Club</label>
+          <input type="text" id="club" name="club" class="form-control" value="{{ athlete.club }}">
+        </div>
+
+        <!-- Country Code -->
+        <div class="mb-3">
+          <label for="country_code" class="form-label">Country Code</label>
+          <input type="text" id="country_code" name="country_code" class="form-control" value="{{ athlete.country_code }}" maxlength="3">
+        </div>
+
+        <!-- Photo -->
+        <div class="mb-3">
+          <label for="photo" class="form-label">Athlete Photo</label>
+          {% if athlete.photo_filename %}
+            <div class="mb-2">
+              <img src="{{ url_for('static', filename='images/athletes/' ~ athlete.photo_filename) }}"
+                   alt="{{ athlete.name }}" class="img-thumbnail" style="max-height:120px;">
+            </div>
+          {% endif %}
+          <input type="file" id="photo" name="photo" class="form-control" accept=".png,.jpg,.jpeg,.gif">
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex justify-content-between">
+          <button type="submit" class="btn btn-success">💾 Save Changes</button>
+          <a href="{{ url_for('athletes.list_athletes') }}" class="btn btn-secondary">↩ Back to List</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

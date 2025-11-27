@@ -1,0 +1,68 @@
+{% extends "baseCMS.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">Competition Matches Overview</h2>
+
+  {% for phase, phase_matches in grouped_matches.items() %}
+    <div class="card mb-4 shadow-sm">
+      <div class="card-header bg-primary text-white fw-bold">
+        {{ phase }}
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Match ID</th>
+                <th scope="col">Order</th>
+                <th scope="col">Red Athlete</th>
+                <th scope="col">Blue Athlete</th>
+                <th scope="col">Status</th>
+                <th scope="col">Winner</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in phase_matches %}
+                <tr>
+                  <td>#{{ m.id }}</td>
+                  <td>{{ m.order_index }}</td>
+                  <td class="text-danger fw-bold">
+                    {{ m.athlete_red.name if m.athlete_red else "TBD" }}
+                  </td>
+                  <td class="text-primary fw-bold">
+                    {{ m.athlete_blue.name if m.athlete_blue else "TBD" }}
+                  </td>
+                  <td>
+                    {% if m.status == "completed" %}
+                      <span class="badge bg-success">Completed</span>
+                    {% elif m.status == "pending" %}
+                      <span class="badge bg-warning text-dark">Pending</span>
+                    {% else %}
+                      <span class="badge bg-secondary">Scheduled</span>
+                    {% endif %}
+                  </td>
+                  <td>
+                    {% if m.winner %}
+                      <strong>{{ m.winner.name }}</strong>
+                    {% else %}
+                      —
+                    {% endif %}
+                  </td>
+                  <td>
+                    <!-- ✅ Quick access referee panel -->
+                    <a href="{{ url_for('referee.referee_panel', match_id=m.id) }}"
+                       class="btn btn-outline-success btn-sm">
+                      🎯 Referee Panel
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

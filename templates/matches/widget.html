@@ -1,0 +1,40 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-primary text-white fw-bold">
+    🏟 Match Statistics
+  </div>
+  <div class="card-body">
+    <div class="row text-center">
+      <!-- Total Matches -->
+      <div class="col-md-3 mb-3">
+        <h6>Total Matches</h6>
+        <span class="badge bg-dark fs-5">{{ stats.total_matches }}</span>
+      </div>
+
+      <!-- Completed Matches -->
+      <div class="col-md-3 mb-3">
+        <h6>Completed</h6>
+        <span class="badge bg-success fs-5">{{ stats.completed_matches }}</span>
+      </div>
+
+      <!-- Pending Matches -->
+      <div class="col-md-3 mb-3">
+        <h6>Pending</h6>
+        <span class="badge bg-warning text-dark fs-5">{{ stats.pending_matches }}</span>
+      </div>
+
+      <!-- Average Score -->
+      <div class="col-md-3 mb-3">
+        <h6>Avg. Total Score</h6>
+        <span class="badge bg-info text-dark fs-5">{{ stats.avg_score }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer text-end">
+    <a href="{{ url_for('matches.matches_home') }}" class="btn btn-sm btn-outline-primary">
+      🔍 View Matches
+    </a>
+    <a href="{{ url_for('results.results_home') }}" class="btn btn-sm btn-outline-success">
+      📊 View Results
+    </a>
+  </div>
+</div>

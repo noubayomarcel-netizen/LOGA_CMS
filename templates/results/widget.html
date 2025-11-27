@@ -1,0 +1,49 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-success text-white fw-bold">
+    🏆 Results Overview
+  </div>
+  <div class="card-body">
+    <div class="row text-center">
+      <!-- Top Athlete -->
+      <div class="col-md-4 mb-3">
+        <h6>Top Athlete</h6>
+        {% if stats.top_athlete %}
+          <span class="badge bg-primary fs-5">{{ stats.top_athlete.name }}</span>
+          <p class="text-muted">Wins: {{ stats.top_athlete.wins }}</p>
+        {% else %}
+          <span class="text-muted">No data</span>
+        {% endif %}
+      </div>
+
+      <!-- Highest Score -->
+      <div class="col-md-4 mb-3">
+        <h6>Highest Score</h6>
+        {% if stats.highest_score %}
+          <span class="badge bg-warning text-dark fs-5">{{ stats.highest_score.value }}</span>
+          <p class="text-muted">Match #{{ stats.highest_score.match_id }}</p>
+        {% else %}
+          <span class="text-muted">No data</span>
+        {% endif %}
+      </div>
+
+      <!-- Recent Winners -->
+      <div class="col-md-4 mb-3">
+        <h6>Recent Winners</h6>
+        {% if stats.recent_winners and stats.recent_winners|length > 0 %}
+          <ul class="list-unstyled">
+            {% for winner in stats.recent_winners %}
+              <li>🥇 {{ winner.name }} (Match #{{ winner.match_id }})</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <span class="text-muted">No recent winners</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="card-footer text-end">
+    <a href="{{ url_for('results.results_home') }}" class="btn btn-sm btn-outline-success">
+      📊 View Full Results
+    </a>
+  </div>
+</div>

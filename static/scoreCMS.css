@@ -1,0 +1,318 @@
+/*
+LOGA CMS - Scoreboard Stylesheet (staticCMS/scoreCMS.css)
+Provides layout, athlete panels, clock, actions, fouls, and winner declaration styling.
+*/
+
+/* ============================
+   Page & Layout
+   ============================ */
+.scorePageCMS {
+  background: #0f1320;
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+.scoreLayoutCMS {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.scoreHeaderCMS {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #FFD700;
+  margin-bottom: 12px;
+}
+
+.scoreHeaderCMS h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+/* ============================
+   Config & Apply Button
+   ============================ */
+.scoreConfigCMS .configRowCMS {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.applyBtnCMS {
+  background: #FFD700;
+  color: #222;
+  border: none;
+  padding: 8px 12px;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.applyBtnCMS:hover {
+  background: #e6c200;
+}
+
+/* ============================
+   Main Grid
+   ============================ */
+.scoreMainCMS {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* ============================
+   Athlete Panels
+   ============================ */
+.athletePanelCMS {
+  background: #1a1f33;
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+.redSideCMS { border-top: 6px solid #cc2b2b; }
+.blueSideCMS { border-top: 6px solid #2b6bcc; }
+
+.nameCMS { font-size: 1.2rem; text-align: center; }
+.redTextCMS { color: #ff4d4d; }
+.blueTextCMS { color: #4da3ff; }
+
+.scoreCMS {
+  font-size: 4rem;
+  font-weight: 800;
+  text-align: center;
+  color: #fff;
+}
+
+.foulsCMS {
+  font-size: 0.95rem;
+  text-align: center;
+  color: #e2e8f0;
+}
+
+/* ============================
+   Actions & Fouls
+   ============================ */
+.actionsCMS, .foulFormCMS {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.actionBtnCMS {
+  background: #222;
+  color: #FFD700;
+  border: 1px solid #FFD700;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.actionBtnCMS:hover {
+  background: #FFD700;
+  color: #222;
+}
+
+.foulBtnCMS {
+  background: #cc2b2b;
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+.foulBtnCMS:hover {
+  background: #a32020;
+}
+
+/* ============================
+   Clock Panel
+   ============================ */
+.clockPanelCMS {
+  background: #121629;
+  border-radius: 10px;
+  padding: 16px;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: 12px;
+  align-items: center;
+  justify-items: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,215,0,0.35);
+}
+
+.clockCMS {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #FFD700;
+  letter-spacing: 2px;
+}
+.clockRunningCMS {
+  color: #4da3ff;
+  text-shadow: 0 0 8px rgba(77,163,255,0.8);
+}
+
+.clockControlsCMS {
+  display: flex;
+  gap: 10px;
+}
+
+.controlBtnCMS {
+  background: #0b0e1a;
+  color: #fff;
+  border: 1px solid #FFD700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+.controlBtnCMS:hover {
+  background: #FFD700;
+  color: #222;
+}
+
+.resetBtnCMS {
+  background: #FFD700;
+  color: #222;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.3s ease;
+}
+.resetBtnCMS:hover {
+  background: #e6c200;
+}
+
+/* ============================
+   Segment Info & Chips
+   ============================ */
+.segmentInfoCMS {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: #cbd5e1;
+}
+
+.chipCMS {
+  background: #222;
+  color: #FFD700;
+  border: 1px solid #FFD700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+/* ============================
+   Winner Declaration
+   ============================ */
+.declareWinnerCMS {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+.winnerBtnCMS {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.winnerBtnCMS:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.redBgCMS { background: #cc2b2b; color: #fff; }
+.blueBgCMS { background: #2b6bcc; color: #fff; }
+
+/* ============================
+   Responsive Overrides
+   ============================ */
+@media screen and (max-width: 1024px) {
+  .scoreMainCMS {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .scoreCMS, .clockCMS {
+    font-size: 2.5rem;
+  }
+  .nameCMS {
+    font-size: 1rem;
+  }
+}
+
+/* ============================
+   Dark Mode Variant
+   ============================ */
+body.dark-mode .scorePageCMS {
+  background: #121212;
+  color: #e0e0e0;
+}
+body.dark-mode .athletePanelCMS {
+  background: #1e1e1e;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+body.dark-mode .clockPanelCMS {
+  background: #1e1e1e;
+  border: 1px solid #444;
+}
+body.dark-mode .chipCMS {
+  background: #333;
+  color: #FFD700;
+  border: 1px solid #FFD700;
+}
+body.dark-mode .actionBtnCMS {
+  background: #333;
+  color: #FFD700;
+}
+body.dark-mode .actionBtnCMS:hover {
+  background: #FFD700;
+  color: #121212;
+}
+body.dark-mode .foulBtnCMS {
+  background: #e53935;
+}
+body.dark-mode .foulBtnCMS:hover {
+  background: #c62828;
+}
+body.dark-mode .controlBtnCMS {
+  background: #333;
+  color: #e0e0e0;
+}
+body.dark-mode .controlBtnCMS:hover {
+  background: #FFD700;
+  color: #121212;
+}
+body.dark-mode .resetBtnCMS {
+  background: #FFD700;
+  color: #121212;
+}
+body.dark-mode .winnerBtnCMS {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+body.dark-mode .winnerBtnCMS:hover {
+  background: #444;
+}

@@ -1,0 +1,32 @@
+{% extends "baseCMS.html" %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+  <h2 class="mb-4">Admin Dashboard</h2>
+
+  <!-- ✅ Summary Cards ... (unchanged) -->
+
+  <!-- ✅ Integrity Summary ... (unchanged) -->
+
+  <!-- ✅ Quick Links -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">Quick Access</div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('registration.show_registration') }}" class="btn btn-outline-dark">Manage Registrations</a>
+        <a href="{{ url_for('grouping.show_groups') }}" class="btn btn-outline-dark">Organize Groups</a>
+        <a href="{{ url_for('brackets.show_brackets') }}" class="btn btn-outline-dark">Generate Brackets</a>
+        <a href="{{ url_for('matches.matches_home') }}" class="btn btn-outline-dark">Match Engine</a>
+        <a href="{{ url_for('score.score_home') }}" class="btn btn-outline-dark">Scorekeeping</a>
+        <a href="{{ url_for('results.show_results') }}" class="btn btn-outline-dark">View Results</a>
+        <a href="{{ url_for('results.export_csv') }}" class="btn btn-outline-success">⬇️ Export CSV</a>
+        <a href="{{ url_for('results.export_excel') }}" class="btn btn-outline-primary">📊 Export Excel</a>
+        <a href="{{ url_for('referee.referee_panel', match_id=1) }}" class="btn btn-outline-danger">🎯 Referee Panel</a>
+        <a href="{{ url_for('home.index') }}" class="btn btn-outline-secondary">System Settings</a>
+        <!-- ✅ New Quick Access -->
+        <a href="{{ url_for('admin_events.events_dashboard') }}" class="btn btn-outline-info">📈 Events Analytics Dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+<!-- LOGA CMS - Shared Error Base Template -->
+{% extends "baseCMS.html" %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-sm text-center">
+    <div class="card-body">
+      <h2 class="card-title text-danger">{{ error_title }}</h2>
+      <p class="card-text">{{ error_message }}</p>
+      <a class="btn btn-primary" href="{{ url_for('home.home_page') }}">
+        ⬅️ Back to Home
+      </a>
+    </div>
+  </div>
+
+  <!-- Optional integrity summary -->
+  <div class="card mt-4 shadow-sm">
+    <div class="card-header bg-dark text-white">Integrity Summary</div>
+    <div class="card-body">
+      <p>Schema: {{ integrity.schema }} | Schedule: {{ integrity.schedule }} | Results: {{ integrity.results }}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Events Analytics Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h2 { text-align: center; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+    th, td { border: 1px solid #333; padding: 6px; text-align: center; }
+    th { background-color: #f2f2f2; }
+    .chart-container { text-align: center; margin-bottom: 40px; }
+    .chart-container img { max-width: 600px; border: 1px solid #ccc; padding: 5px; }
+  </style>
+</head>
+<body>
+  <h2>Events Analytics Report</h2>
+
+  <!-- ✅ Summary Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Match ID</th>
+        <th>Round</th>
+        <th>Phase Level</th>
+        <th>Status</th>
+        <th>Total Points</th>
+        <th>Total Fouls</th>
+        <th>Timer Events</th>
+        <th>Cumulative Points</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in matches %}
+      <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.round_name }}</td>
+        <td>{{ m.phase_level }}</td>
+        <td>{{ m.status }}</td>
+        <td>{{ m.total_points }}</td>
+        <td>{{ m.total_fouls }}</td>
+        <td>{{ m.timer_count }}</td>
+        <td>{{ m.cumulative_points }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <!-- ✅ Charts -->
+  <div class="chart-container">
+    <h3>Points per Match</h3>
+    <img src="{{ url_for('static', filename='charts/points_chart.png') }}" alt="Points Chart">
+  </div>
+
+  <div class="chart-container">
+    <h3>Fouls per Match</h3>
+    <img src="{{ url_for('static', filename='charts/fouls_chart.png') }}" alt="Fouls Chart">
+  </div>
+
+  <div class="chart-container">
+    <h3>Timer Events per Match</h3>
+    <img src="{{ url_for('static', filename='charts/timer_chart.png') }}" alt="Timer Chart">
+  </div>
+
+  <div class="chart-container">
+    <h3>Cumulative Points Trend</h3>
+    <img src="{{ url_for('static', filename='charts/cumulative_chart.png') }}" alt="Cumulative Points Chart">
+  </div>
+</body>
+</html>

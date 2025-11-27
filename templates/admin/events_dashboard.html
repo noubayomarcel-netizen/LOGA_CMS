@@ -1,0 +1,119 @@
+<!-- LOGA CMS - Admin Events Dashboard -->
+{% extends "baseCMS.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+  <h2 class="mb-4">Events Analytics Dashboard</h2>
+
+  <!-- ✅ Export Buttons -->
+  <div class="mb-3 d-flex gap-2">
+    <a href="{{ url_for('admin_events.events_export_excel_analytics_charts') }}" 
+       class="btn btn-outline-success">📊 Download Analytics Excel</a>
+    <a href="{{ url_for('admin_events.events_export_csv') }}" 
+       class="btn btn-outline-primary">📄 Download Events CSV</a>
+    <a href="{{ url_for('admin_events.events_export_pdf') }}" 
+       class="btn btn-outline-danger">📑 Download Analytics PDF</a>
+  </div>
+
+  <!-- ✅ Summary Table -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-dark text-white">Analytics Summary</div>
+    <div class="card-body table-responsive">
+      <table class="table table-striped table-bordered align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Match ID</th>
+            <th>Round</th>
+            <th>Phase Level</th>
+            <th>Status</th>
+            <th>Total Points</th>
+            <th>Total Fouls</th>
+            <th>Timer Events</th>
+            <th>Cumulative Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in matches %}
+          <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.round_name }}</td>
+            <td>{{ m.phase_level or "" }}</td>
+            <td>{{ m.status }}</td>
+            <td>{{ m.total_points }}</td>
+            <td>{{ m.total_fouls }}</td>
+            <td>{{ m.timer_count }}</td>
+            <td>{{ m.cumulative_points }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ✅ Charts -->
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">Points per Match</div>
+        <div class="card-body"><canvas id="pointsChart"></canvas></div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-warning text-dark">Fouls per Match</div>
+        <div class="card-body"><canvas id="foulsChart"></canvas></div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-info text-dark">Timer Events per Match</div>
+        <div class="card-body"><canvas id="timerChart"></canvas></div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-header bg-success text-white">Cumulative Points Trend</div>
+        <div class="card-body"><canvas id="cumulativeChart"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ✅ Arrays passed from route
+  const matchIds = {{ match_ids|tojson }};
+  const pointsData = {{ points_data|tojson }};
+  const foulsData = {{ fouls_data|tojson }};
+  const timerData = {{ timer_data|tojson }};
+  const cumulativeData = {{ cumulative_data|tojson }};
+
+  new Chart(document.getElementById('pointsChart'), {
+    type: 'bar',
+    data: { labels: matchIds, datasets: [{ label: 'Points', data: pointsData, backgroundColor: '#007bff' }] },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('foulsChart'), {
+    type: 'bar',
+    data: { labels: matchIds, datasets: [{ label: 'Fouls', data: foulsData, backgroundColor: '#ffc107' }] },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('timerChart'), {
+    type: 'bar',
+    data: { labels: matchIds, datasets: [{ label: 'Timer Events', data: timerData, backgroundColor: '#17a2b8' }] },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('cumulativeChart'), {
+    type: 'line',
+    data: { labels: matchIds, datasets: [{ label: 'Cumulative Points', data: cumulativeData, borderColor: '#28a745', fill: false }] },
+    options: { responsive: true, plugins: { legend: { display: true } } }
+  });
+</script>
+{% endblock %}

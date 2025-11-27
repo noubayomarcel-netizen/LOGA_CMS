@@ -1,0 +1,176 @@
+/*
+LOGA CMS - Scoreboard Stylesheet (static/css/scoreboard.css)
+Provides responsive layout and styling for match scoreboard panels, clock, and controls.
+*/
+
+/* ============================
+   Layout
+   ============================ */
+.horizontal-layout {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  gap: 20px;
+}
+.horizontal-layout > .col-4 {
+  flex: 1;
+  max-width: 33%;
+  text-align: center;
+  padding: 20px;
+}
+
+.vertical-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 15px;
+}
+.vertical-layout > .col-4 {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+/* ============================
+   Panels
+   ============================ */
+.bg-danger {
+  background-color: #c62828 !important;
+  border-radius: 8px;
+  color: #fff;
+}
+.bg-primary {
+  background-color: #1565c0 !important;
+  border-radius: 8px;
+  color: #fff;
+}
+.bg-danger h1,
+.bg-primary h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* ============================
+   Athlete Name
+   ============================ */
+#redName,
+#blueName {
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-align: center;
+  border: none;
+  border-radius: 6px;
+  padding: 4px;
+  background: transparent;
+  color: inherit;
+}
+
+/* ============================
+   Clock
+   ============================ */
+#clockDisplay {
+  font-size: 6rem;
+  font-weight: 900;
+  font-family: 'Courier New', monospace;
+  color: #212121;
+  text-shadow: 2px 2px 4px #00000033;
+  margin-bottom: 10px;
+}
+#phaseIndicator {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* ============================
+   Buttons
+   ============================ */
+.btn-group .btn,
+.btn {
+  font-size: 1rem;
+  margin: 5px;
+  min-width: 80px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.btn:hover {
+  transform: scale(1.03);
+}
+.btn-primary {
+  background-color: #1565c0;
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: #0d47a1;
+}
+.btn-danger {
+  background-color: #c62828;
+  color: #fff;
+}
+.btn-danger:hover {
+  background-color: #8e0000;
+}
+
+/* ============================
+   Match Info
+   ============================ */
+#matchInfo h4 {
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+/* ============================
+   Responsive Overrides
+   ============================ */
+@media (max-width: 768px) {
+  #clockDisplay {
+    font-size: 4rem;
+  }
+  .bg-danger h1,
+  .bg-primary h1 {
+    font-size: 3rem;
+  }
+  .btn-group .btn,
+  .btn {
+    min-width: 60px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ============================
+   Dark Mode Variant
+   ============================ */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+body.dark-mode .bg-danger {
+  background-color: #8e0000 !important;
+}
+body.dark-mode .bg-primary {
+  background-color: #0d47a1 !important;
+}
+body.dark-mode #clockDisplay {
+  color: #e0e0e0;
+  text-shadow: 2px 2px 4px #00000066;
+}
+body.dark-mode .btn-primary {
+  background-color: #1e88e5;
+}
+body.dark-mode .btn-primary:hover {
+  background-color: #1565c0;
+}
+body.dark-mode .btn-danger {
+  background-color: #e53935;
+}
+body.dark-mode .btn-danger:hover {
+  background-color: #c62828;
+}

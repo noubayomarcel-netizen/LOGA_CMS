@@ -1,0 +1,55 @@
+<!-- LOGA CMS - Home Template -->
+{% extends "baseCMS.html" %}
+
+{% block content %}
+<div class="container mt-5">
+
+  <!-- Welcome Banner -->
+  <div class="alert alert-primary text-center fw-bold shadow-sm mb-4">
+    🏆 Welcome to LOGA Competition Management System
+  </div>
+
+  <!-- Intro Card -->
+  <div class="card shadow-sm text-center">
+    <div class="card-body">
+      <h2 class="card-title">Welcome to LOGA CMS</h2>
+      <p class="card-text">
+        Start with <strong>Registration</strong> to add athletes, then proceed through 
+        <em>Grouping → Brackets → Matches → Scorekeeping → Results</em>.
+      </p>
+      <a class="btn btn-primary" href="{{ url_for('registration.athlete_list') }}">
+        🚀 Go to Registration
+      </a>
+    </div>
+  </div>
+
+  <!-- Quick Navigation -->
+  <div class="card mt-4 shadow-sm">
+    <div class="card-header bg-dark text-white">Quick Access</div>
+    <div class="card-body d-flex flex-wrap gap-2 justify-content-center">
+      <a href="{{ url_for('registration.athlete_list') }}" class="btn btn-outline-success">Registration</a>
+      <a href="{{ url_for('grouping.show_groups') }}" class="btn btn-outline-primary">Grouping</a>
+      <a href="{{ url_for('brackets.brackets_home') }}" class="btn btn-outline-warning">Brackets</a>
+      <a href="{{ url_for('matches.matches_home') }}" class="btn btn-outline-info">Matches</a>
+      <a href="{{ url_for('score.score_home') }}" class="btn btn-outline-secondary">Scorekeeping</a>
+      <a href="{{ url_for('results.show_results') }}" class="btn btn-outline-dark">Results</a>
+    </div>
+  </div>
+
+  <!-- Integrity Summary -->
+  <div class="card mt-4 shadow-sm">
+    <div class="card-header bg-dark text-white">System Integrity</div>
+    <div class="card-body">
+      {% if integrity %}
+        <p>
+          Schema: {{ integrity.schema or "N/A" }} |
+          Schedule: {{ integrity.schedule or "N/A" }} |
+          Results: {{ integrity.results or "N/A" }}
+        </p>
+      {% else %}
+        <p class="text-muted">Integrity diagnostics unavailable.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!-- LOGA CMS - Shared Navigation Bar Component -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('home.home_page') }}">LOGA CMS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+            data-bs-target="#navbarCMS" aria-controls="navbarCMS" aria-expanded="false" 
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarCMS">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint.startswith('registration') %}active{% endif %}" 
+             href="{{ url_for('registration.athlete_list') }}">Registration</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint.startswith('grouping') %}active{% endif %}" 
+             href="{{ url_for('grouping.show_groups') }}">Grouping</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint.startswith('brackets') %}active{% endif %}" 
+             href="{{ url_for('brackets.brackets_home') }}">Brackets</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint.startswith('matches') %}active{% endif %}" 
+             href="{{ url_for('matches.matches_home') }}">Matches</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint.startswith('score') %}active{% endif %}" 
+             href="{{ url_for('score.score_home') }}">Scorekeeping</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint.startswith('results') %}active{% endif %}" 
+             href="{{ url_for('results.show_results') }}">Results</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

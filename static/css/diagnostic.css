@@ -1,0 +1,161 @@
+/*
+LOGA CMS - Diagnostic Report Stylesheet (exports/diagnostic.css)
+Provides branded styling for blueprint_diagnostic.html.
+Supports light and dark mode variants.
+*/
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: #004080;
+    border-bottom: 3px solid #004080;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #0066cc;
+    margin-top: 30px;
+    margin-bottom: 10px;
+    border-left: 5px solid #0066cc;
+    padding-left: 10px;
+}
+
+p {
+    margin: 5px 0;
+}
+
+ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+ul li {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    margin: 4px 0;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+/* Alerts */
+.warning {
+    color: #cc0000;
+    font-weight: bold;
+}
+.note {
+    color: #ff9900;
+    font-style: italic;
+}
+.alert {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+.alert-info {
+    background-color: #e9f5ff;
+    border: 1px solid #b6e0fe;
+    color: #084298;
+}
+
+/* Tables */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+}
+.table th, .table td {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+}
+.table th {
+    background-color: #f8f9fa;
+    text-align: left;
+}
+.table-striped tbody tr:nth-child(odd) {
+    background-color: #f9f9f9;
+}
+
+/* Cards */
+.card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    margin-bottom: 1rem;
+}
+.card-header {
+    background-color: #004080;
+    color: #fff;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+}
+.card-body {
+    padding: 1rem;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    font-size: 0.9em;
+    color: #666;
+    text-align: center;
+}
+
+/* --- Dark Mode Variant --- */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode h1 {
+    color: #66aaff;
+    border-bottom: 3px solid #66aaff;
+}
+
+body.dark-mode h2 {
+    color: #99ccff;
+    border-left: 5px solid #99ccff;
+}
+
+body.dark-mode ul li {
+    background: #1e1e1e;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+body.dark-mode .card {
+    background: #1e1e1e;
+    border: 1px solid #444;
+}
+body.dark-mode .card-header {
+    background-color: #333;
+    color: #e0e0e0;
+}
+
+body.dark-mode .table th {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+}
+body.dark-mode .table td {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+}
+body.dark-mode .table-striped tbody tr:nth-child(odd) {
+    background-color: #2a2a2a;
+}
+
+body.dark-mode .alert-info {
+    background-color: #1e3a5f;
+    border: 1px solid #3a6ea5;
+    color: #cce0ff;
+}
+
+body.dark-mode footer {
+    color: #aaa;
+}

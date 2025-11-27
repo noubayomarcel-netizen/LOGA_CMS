@@ -1,0 +1,199 @@
+/*
+LOGA CMS - Scoreboard Stylesheet (static/css/scoreboard.css)
+Provides responsive layout and styling for match scoreboard panels, clock, controls, and phase cues.
+*/
+
+/* --- Layouts --- */
+/* Horizontal layout (default) */
+.horizontal-layout {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 100%;
+  gap: 20px;
+}
+.horizontal-layout > .col-4 {
+  flex: 1;
+  max-width: 33%;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Vertical layout (toggle) */
+.vertical-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 15px;
+}
+.vertical-layout > .col-4 {
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+/* --- Panels --- */
+.bg-danger {
+  background-color: #c62828 !important;
+  border-radius: 8px;
+  color: #fff;
+}
+.bg-danger h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.bg-primary {
+  background-color: #1565c0 !important;
+  border-radius: 8px;
+  color: #fff;
+}
+.bg-primary h1 {
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* --- Central clock --- */
+#clockDisplay {
+  font-size: 6rem;
+  font-weight: 900;
+  font-family: 'Courier New', monospace;
+  color: #212121;
+  text-shadow: 2px 2px 4px #00000033;
+  margin-bottom: 10px;
+}
+#phaseIndicator {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* --- Phase cues --- */
+.phase-round {
+  background-color: #2e7d32; /* green for active rounds */
+  color: #fff;
+}
+.phase-break {
+  background-color: #ef6c00; /* orange for breaks */
+  color: #fff;
+}
+.phase-complete {
+  background-color: #616161; /* grey for completed */
+  color: #fff;
+}
+
+/* --- Buttons --- */
+.btn-group .btn,
+.btn {
+  font-size: 1rem;
+  margin: 5px;
+  min-width: 80px;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn-primary {
+  background-color: #1565c0;
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: #0d47a1;
+}
+.btn-danger {
+  background-color: #c62828;
+  color: #fff;
+}
+.btn-danger:hover {
+  background-color: #8e0000;
+}
+.btn-success {
+  background-color: #2e7d32;
+  color: #fff;
+}
+.btn-success:hover {
+  background-color: #1b5e20;
+}
+.btn-secondary {
+  background-color: #6c757d;
+  color: #fff;
+}
+.btn-secondary:hover {
+  background-color: #545b62;
+}
+
+/* --- Match info header --- */
+#matchInfo h4 {
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+}
+
+/* --- Dark mode --- */
+.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+.dark-mode .bg-light {
+  background-color: #1e1e1e !important;
+  color: #e0e0e0;
+}
+.dark-mode .card,
+.dark-mode .btn {
+  border-color: #333;
+}
+.dark-mode .btn {
+  background-color: #333;
+  color: #e0e0e0;
+}
+.dark-mode .btn:hover {
+  background-color: #444;
+}
+.dark-mode .btn-primary {
+  background-color: #1565c0;
+}
+.dark-mode .btn-primary:hover {
+  background-color: #0d47a1;
+}
+.dark-mode .btn-danger {
+  background-color: #c62828;
+}
+.dark-mode .btn-danger:hover {
+  background-color: #8e0000;
+}
+.dark-mode .btn-success {
+  background-color: #2e7d32;
+}
+.dark-mode .btn-success:hover {
+  background-color: #1b5e20;
+}
+.dark-mode .btn-secondary {
+  background-color: #6c757d;
+}
+.dark-mode .btn-secondary:hover {
+  background-color: #545b62;
+}
+
+/* --- Responsive tweaks --- */
+@media (max-width: 768px) {
+  #clockDisplay {
+    font-size: 4rem;
+  }
+  .bg-danger h1,
+  .bg-primary h1 {
+    font-size: 3rem;
+  }
+  .btn-group .btn,
+  .btn {
+    min-width: 60px;
+    font-size: 0.9rem;
+  }
+}

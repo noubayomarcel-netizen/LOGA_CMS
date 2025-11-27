@@ -1,0 +1,217 @@
+/*
+LOGA CMS - Admin Dashboard Styles (static/css/dashboard.css)
+Provides layout, navigation, integrity summary, cards, buttons, and dark mode.
+*/
+
+/* General layout */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    color: #333;
+    line-height: 1.5;
+}
+
+header {
+    background-color: #222;
+    color: #fff;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 0.5px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+nav ul li {
+    display: inline;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: #444;
+    color: #FFD700; /* Gold accent for active link */
+}
+
+main {
+    padding: 2rem;
+}
+
+footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    font-size: 0.9rem;
+}
+
+/* ✅ Integrity Summary Widget */
+.integrity-summary {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-top: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease;
+}
+
+.integrity-summary h3 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: #222;
+}
+
+.status-ok {
+    color: #28a745;
+    font-weight: bold;
+}
+.status-warning {
+    color: #ffc107;
+    font-weight: bold;
+}
+.status-error {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #fff;
+}
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-outline-primary {
+    border: 1px solid #007bff;
+    color: #007bff;
+    background: transparent;
+}
+.btn-outline-primary:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.btn-outline-success {
+    border: 1px solid #28a745;
+    color: #28a745;
+    background: transparent;
+}
+.btn-outline-success:hover {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: #fff;
+}
+.btn-danger:hover {
+    background-color: #a71d2a;
+}
+
+/* Cards */
+.card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-2px);
+}
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+}
+.card-body {
+    padding: 1rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.4rem;
+    }
+    nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    main {
+        padding: 1rem;
+    }
+}
+
+/* --- Dark Mode Variant --- */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+body.dark-mode header {
+    background-color: #1f1f1f;
+    color: #e0e0e0;
+}
+body.dark-mode nav ul li a {
+    color: #e0e0e0;
+}
+body.dark-mode nav ul li a:hover,
+body.dark-mode nav ul li a.active {
+    background-color: #333;
+    color: #FFD700;
+}
+body.dark-mode .integrity-summary {
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+}
+body.dark-mode .integrity-summary h3 {
+    color: #e0e0e0;
+}
+body.dark-mode .card {
+    background: #1e1e1e;
+    border: 1px solid #444;
+}
+body.dark-mode .card-header {
+    background-color: #2a2a2a;
+    color: #e0e0e0;
+    border-bottom: 1px solid #444;
+}
+body.dark-mode footer {
+    background-color: #1f1f1f;
+    color: #aaa;
+}

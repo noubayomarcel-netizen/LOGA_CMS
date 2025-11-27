@@ -1,0 +1,214 @@
+/* LOGA CMS - Admin CMS Stylesheet (static/css/admnCMS.css)
+   Provides consistent styling for Admin Dashboard, Diagnostics, Brackets, and Results.
+   Includes Dark Mode variant (toggle with .dark-mode on <body>).
+*/
+
+/* --- Light Mode (default) --- */
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f6f9;
+  color: #333;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+a {
+  text-decoration: none;
+  color: #0078d4;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Header & navigation */
+header {
+  background-color: #20232a;
+  color: #fff;
+  padding: 1rem;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+nav ul li a {
+  color: #fff;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+}
+nav ul li a:hover {
+  background-color: #0078d4;
+  border-radius: 4px;
+}
+
+/* Integrity summary widget */
+.integrity-summary {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+.status-ok { color: #28a745; font-weight: bold; }
+.status-warning { color: #ffc107; font-weight: bold; }
+.status-error { color: #dc3545; font-weight: bold; }
+
+/* Cards */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+}
+.card-header {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+.card-body {
+  padding: 1rem;
+}
+
+/* Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th, .table td {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+}
+.table th {
+  background-color: #f8f9fa;
+  text-align: left;
+}
+.table-striped tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+.table-bordered { border: 1px solid #ddd; }
+
+/* Brackets visualization */
+.bracket-container {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.round {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 160px;
+}
+.match {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 0.5rem;
+  background: #fff;
+  text-align: center;
+}
+.match .winner { font-weight: bold; color: #28a745; }
+.match .bye { color: #999; font-style: italic; }
+
+/* Alerts */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin: 1rem 0;
+}
+.alert-info {
+  background-color: #e9f5ff;
+  border: 1px solid #b6e0fe;
+  color: #084298;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 500;
+  text-align: center;
+}
+.btn-primary { background-color: #0078d4; color: #fff; }
+.btn-primary:hover { background-color: #005a9e; }
+.btn-outline-primary { border: 1px solid #0078d4; color: #0078d4; }
+.btn-outline-primary:hover { background-color: #0078d4; color: #fff; }
+.btn-outline-success { border: 1px solid #28a745; color: #28a745; }
+.btn-outline-success:hover { background-color: #28a745; color: #fff; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #20232a;
+  color: #fff;
+  margin-top: 2rem;
+}
+
+/* --- Dark Mode Variant --- */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode header {
+  background-color: #1f1f1f;
+  color: #e0e0e0;
+}
+
+body.dark-mode nav ul li a {
+  color: #e0e0e0;
+}
+body.dark-mode nav ul li a:hover {
+  background-color: #333;
+}
+
+body.dark-mode .card {
+  background: #1e1e1e;
+  border: 1px solid #333;
+}
+body.dark-mode .card-header {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+}
+
+body.dark-mode .table th {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+}
+body.dark-mode .table td {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+body.dark-mode .table-striped tbody tr:nth-child(odd) {
+  background-color: #2a2a2a;
+}
+
+body.dark-mode .match {
+  background: #1e1e1e;
+  border: 1px solid #444;
+}
+body.dark-mode .winner { color: #4caf50; }
+body.dark-mode .bye { color: #aaa; }
+
+body.dark-mode .alert-info {
+  background-color: #1e3a5f;
+  border: 1px solid #3a6ea5;
+  color: #cce0ff;
+}
+
+body.dark-mode footer {
+  background-color: #1f1f1f;
+  color: #e0e0e0;
+}

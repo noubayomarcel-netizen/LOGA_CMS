@@ -1,0 +1,45 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-info text-dark fw-bold">
+    📜 Match Timeline — Match #{{ match.id }}
+  </div>
+  <div class="card-body">
+    {% if timeline and timeline|length > 0 %}
+      <ul class="list-group list-group-flush">
+        {% for event in timeline %}
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>
+              <strong>{{ event.time }}</strong> — {{ event.description }}
+              {% if event.athlete %}
+                <em>({{ event.athlete.name }})</em>
+              {% endif %}
+            </span>
+            <span class="badge bg-secondary">{{ event.type }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="alert alert-light">No timeline events recorded yet.</div>
+    {% endif %}
+  </div>
+  <div class="card-footer">
+    <form method="POST" action="{{ url_for('matches.add_event', match_id=match.id) }}" class="row g-2">
+      <div class="col-md-4">
+        <input type="text" name="time" class="form-control" placeholder="Time (e.g. 02:15)" required>
+      </div>
+      <div class="col-md-4">
+        <input type="text" name="description" class="form-control" placeholder="Event description" required>
+      </div>
+      <div class="col-md-2">
+        <select name="type" class="form-select" required>
+          <option value="point">Point</option>
+          <option value="penalty">Penalty</option>
+          <option value="submission">Submission</option>
+          <option value="warning">Warning</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button type="submit" class="btn btn-info w-100">➕ Add Event</button>
+      </div>
+    </form>
+  </div>
+</div>

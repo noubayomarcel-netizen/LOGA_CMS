@@ -1,0 +1,41 @@
+{% extends "baseCMS.html" %}
+{% block title %}Edit Group{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-warning text-dark fw-bold">
+      ✏️ Edit Group — {{ group.label }}
+    </div>
+    <div class="card-body">
+      <form method="post">
+        <!-- Group Label -->
+        <div class="mb-3">
+          <label for="label" class="form-label">Group Label</label>
+          <input type="text" id="label" name="label" class="form-control" 
+                 value="{{ group.label }}" required>
+        </div>
+
+        <!-- Competition Type -->
+        <div class="mb-3">
+          <label for="comp_type" class="form-label">Competition Type</label>
+          <select id="comp_type" name="comp_type" class="form-select" required>
+            <option value="round_robin" {% if group.comp_type == "round_robin" %}selected{% endif %}>
+              Round Robin
+            </option>
+            <option value="elimination" {% if group.comp_type == "elimination" %}selected{% endif %}>
+              Direct Elimination
+            </option>
+          </select>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex justify-content-between">
+          <button type="submit" class="btn btn-success">💾 Save Changes</button>
+          <a href="{{ url_for('groups.list_groups') }}" class="btn btn-secondary">↩ Back to List</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

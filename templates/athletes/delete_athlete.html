@@ -1,0 +1,47 @@
+{% extends "baseCMS.html" %}
+{% block title %}Delete Athlete{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm border-danger">
+    <div class="card-header bg-danger text-white fw-bold">
+      🗑 Confirm Deletion
+    </div>
+    <div class="card-body">
+      <h4 class="text-danger">Are you sure you want to delete this athlete?</h4>
+      <div class="row mt-3">
+        <div class="col-md-4 text-center">
+          {% if athlete.photo_filename %}
+            <img src="{{ url_for('static', filename='images/athletes/' ~ athlete.photo_filename) }}"
+                 alt="{{ athlete.name }}" class="img-fluid rounded mb-3" style="max-height:200px;">
+          {% else %}
+            <div class="text-muted fst-italic">No photo available</div>
+          {% endif %}
+        </div>
+        <div class="col-md-8">
+          <p><strong>Name:</strong> {{ athlete.name }}</p>
+          <p><strong>Sport:</strong> {{ athlete.sport }}</p>
+          <p><strong>Weight:</strong> {{ athlete.weight_kg }} kg</p>
+          <p><strong>Club:</strong> {{ athlete.club or "-" }}</p>
+          <p><strong>Country:</strong>
+            {% if athlete.country_code %}
+              <span class="badge bg-info text-dark">{{ athlete.country_code }}</span>
+            {% else %}
+              —
+            {% endif %}
+          </p>
+        </div>
+      </div>
+      <div class="alert alert-warning mt-3">
+        This action <strong>cannot be undone</strong>. Once deleted, the athlete record will be permanently removed.
+      </div>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+      <a href="{{ url_for('registration.athlete_list') }}" class="btn btn-secondary">↩ Cancel</a>
+      <form method="POST" action="{{ url_for('registration.delete_athlete', athlete_id=athlete.id) }}" class="d-inline">
+        <button type="submit" class="btn btn-danger">🗑 Yes, Delete Athlete</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

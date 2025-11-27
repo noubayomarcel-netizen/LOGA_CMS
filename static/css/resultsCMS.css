@@ -1,0 +1,167 @@
+/*
+LOGA CMS - Results Page Stylesheet (static/css/resultsCMS.css)
+Provides layout, card styling, table formatting, medal highlights, export buttons, and dark mode.
+*/
+
+/* General container spacing */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+/* Card styling */
+.card {
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  margin-bottom: 1.5rem;
+  background: #fff;
+}
+.card-header {
+  font-weight: 600;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 0.75rem 1rem;
+}
+.card-body {
+  padding: 1rem;
+}
+.card-body p {
+  margin-bottom: 0.4rem;
+}
+
+/* Table styling */
+.table {
+  font-size: 0.95rem;
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th,
+.table td {
+  border: 1px solid #dee2e6;
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+  vertical-align: middle;
+}
+.table th {
+  background: #f2f2f2;
+  font-weight: bold;
+}
+.table tr:nth-child(even) {
+  background: #fafafa;
+}
+.table tr:hover {
+  background: #e6f2ff;
+}
+
+/* Medal colors */
+.text-warning {
+  color: #d4af37 !important; /* gold */
+}
+.text-secondary {
+  color: #6c757d !important; /* silver */
+}
+.text-danger {
+  color: #cd7f32 !important; /* bronze */
+}
+
+/* Athlete photo thumbnails */
+.table img {
+  margin-left: 6px;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+/* Export buttons */
+.btn {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.btn-outline-primary {
+  border: 1px solid #0066cc;
+  color: #0066cc;
+  background: transparent;
+}
+.btn-outline-primary:hover {
+  background: #0066cc;
+  color: #fff;
+}
+.btn-outline-success {
+  border: 1px solid #28a745;
+  color: #28a745;
+  background: transparent;
+}
+.btn-outline-success:hover {
+  background: #28a745;
+  color: #fff;
+}
+.btn-outline-primary i,
+.btn-outline-success i {
+  margin-right: 4px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .table th,
+  .table td {
+    font-size: 0.85rem;
+    padding: 0.4rem;
+  }
+  .card-header {
+    font-size: 1rem;
+  }
+  .btn {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+/* --- Dark Mode Variant --- */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+body.dark-mode .card {
+  background: #1e1e1e;
+  border: 1px solid #444;
+}
+body.dark-mode .card-header {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+  border-bottom: 1px solid #444;
+}
+body.dark-mode .table th {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+body.dark-mode .table td {
+  background: #1e1e1e;
+  color: #e0e0e0;
+}
+body.dark-mode .table tr:nth-child(even) {
+  background: #2a2a2a;
+}
+body.dark-mode .table tr:hover {
+  background: #333;
+}
+body.dark-mode .btn-outline-primary {
+  border-color: #66aaff;
+  color: #66aaff;
+}
+body.dark-mode .btn-outline-primary:hover {
+  background: #66aaff;
+  color: #121212;
+}
+body.dark-mode .btn-outline-success {
+  border-color: #4caf50;
+  color: #4caf50;
+}
+body.dark-mode .btn-outline-success:hover {
+  background: #4caf50;
+  color: #121212;
+}

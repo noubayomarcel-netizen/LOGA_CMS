@@ -1,0 +1,34 @@
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-dark text-white fw-bold">
+    📊 Group Statistics
+  </div>
+  <div class="card-body">
+    <div class="row text-center">
+      <!-- Total Groups -->
+      <div class="col-md-4 mb-3">
+        <h5>Total Groups</h5>
+        <span class="badge bg-primary fs-5">{{ stats.total_groups }}</span>
+      </div>
+
+      <!-- Athletes per Group -->
+      <div class="col-md-4 mb-3">
+        <h5>Athletes per Group</h5>
+        <span class="badge bg-success fs-5">{{ stats.avg_athletes_per_group }}</span>
+      </div>
+
+      <!-- Pending Matches -->
+      <div class="col-md-4 mb-3">
+        <h5>Pending Matches</h5>
+        <span class="badge bg-warning text-dark fs-5">{{ stats.pending_matches }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="card-footer text-end">
+    <a href="{{ url_for('groups.list_groups') }}" class="btn btn-sm btn-outline-secondary">
+      🔍 View Groups
+    </a>
+    <a href="{{ url_for('brackets.brackets_home') }}" class="btn btn-sm btn-outline-primary">
+      🏆 View Brackets
+    </a>
+  </div>
+</div>

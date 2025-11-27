@@ -1,0 +1,10 @@
+{% extends "baseCMS.html" %}
+{% block title %}Match Detail{% endblock %}
+{% block content %}
+<h2>Match {{ match.id }}</h2>
+<p>Group: {{ match.group_id }}</p>
+<p>Red Athlete ID: {{ match.red_id }}</p>
+<p>Blue Athlete ID: {{ match.blue_id }}</p>
+<p>Status: {{ match.status }}</p>
+<a href="{{ url_for('matches.list_matches') }}">Back to list</a>
+{% endblock %}

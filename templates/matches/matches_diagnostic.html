@@ -1,0 +1,65 @@
+<!-- LOGA CMS - Matches Diagnostics Template -->
+{% extends "baseCMS.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/matches.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4 matches-diagnostic-container">
+  <h2 class="mb-4">Phase Diagnostics</h2>
+
+  {% if diagnostics and diagnostics|length > 0 %}
+    <div class="card shadow-sm">
+      <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <span>Diagnostics Overview</span>
+        <span class="badge bg-light text-dark">{{ diagnostics|length }} phases checked</span>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-striped table-bordered align-middle">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Phase</th>
+                <th scope="col">Expected</th>
+                <th scope="col">Actual</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for d in diagnostics %}
+              <tr>
+                <td>{{ d.phase }}</td>
+                <td>{{ d.expected }}</td>
+                <td>{{ d.actual }}</td>
+                <td>
+                  {% if d.status == "ok" %}
+                    <span class="badge bg-success">✅ OK</span>
+                  {% elif d.status == "warning" %}
+                    <span class="badge bg-warning text-dark">⚠️ Warning</span>
+                  {% elif d.status == "missing" %}
+                    <span class="badge bg-danger">❌ Missing</span>
+                  {% elif d.status == "extra" %}
+                    <span class="badge bg-info text-dark">➕ Extra</span>
+                  {% else %}
+                    <span class="badge bg-secondary">Unknown</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ✅ Export button -->
+        <a href="{{ url_for('matches.matches_diagnostic_export') }}" 
+           class="btn btn-outline-primary mt-3">
+          📤 Export Diagnostics CSV
+        </a>
+      </div>
+    </div>
+  {% else %}
+    <div class="alert alert-info">No diagnostics available.</div>
+  {% endif %}
+</div>
+{% endblock %}

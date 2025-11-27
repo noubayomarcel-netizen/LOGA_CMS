@@ -1,0 +1,149 @@
+<!-- LOGA CMS - Admin Dashboard Template (templates/admin_dashboard.html) -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LOGA CMS Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <script>
+    // ✅ Dark Mode toggle with persistence
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const mode = document.body.classList.contains('dark-mode') ? 'Dark' : 'Light';
+      document.getElementById('mode-label').innerText = mode + " Mode";
+      localStorage.setItem("LOGA_CMS_THEME", mode.toLowerCase());
+    }
+    function loadThemePreference() {
+      const saved = localStorage.getItem("LOGA_CMS_THEME");
+      if (saved === "dark") {
+        document.body.classList.add("dark-mode");
+        document.getElementById('mode-label').innerText = "Dark Mode";
+      }
+    }
+    document.addEventListener("DOMContentLoaded", loadThemePreference);
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>LOGA CMS Admin Dashboard</h1>
+    <nav class="top-nav">
+      <ul>
+        <!-- Core management links -->
+        <li><a href="/admin/athletes">Athletes</a></li>
+        <li><a href="/admin/groups">Groups</a></li>
+        <li><a href="/admin/matches">Matches</a></li>
+        <li><a href="/admin/results">Results</a></li>
+
+        <!-- Diagnostics and integrity tools -->
+        <li><a href="/admin/diagnostic">Diagnostics Hub</a></li>
+        <li><a href="/admin/schema">Schema Check</a></li>
+        <li><a href="/admin/events">Match Events</a></li>
+        <li><a href="/admin/schedule">Schedule Diagnostic</a></li>
+        <li><a href="/admin/brackets">Brackets Diagnostic</a></li>
+        <li><a href="/admin/brackets/visual">Visual Brackets View</a></li>
+        <li><a href="/admin/integrity">Competition Integrity</a></li>
+
+        <!-- ✅ Matches diagnostics -->
+        <li><a href="/matches/diagnostic">Phase Diagnostics</a></li>
+        <li><a href="/matches/diagnostic/export">Export Diagnostics (CSV)</a></li>
+
+        <!-- ✅ Direct export links -->
+        <li><a href="/admin/results/export/csv">Export Results (CSV)</a></li>
+        <li><a href="/admin/results/export/excel">Export Results (Excel)</a></li>
+
+        <!-- ✅ Dark Mode toggle -->
+        <li>
+          <button onclick="toggleDarkMode()" class="btn btn-outline-primary btn-sm">
+            🌙 <span id="mode-label">Light Mode</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container mt-4">
+    <h2>Welcome to the Admin Hub</h2>
+    <p>Select a section from the navigation above to manage or verify competition data.</p>
+
+    <!-- ✅ Notification container -->
+    <div id="notificationContainer"></div>
+
+    <!-- ✅ Dynamic integrity summary widget -->
+    <section class="integrity-summary card p-3 mt-3">
+      <h3>Integrity Status</h3>
+      <p>
+        Schema:
+        <span class="status-{{ integrity.schema }}">
+          {% if integrity.schema == "ok" %}✅ OK
+          {% elif integrity.schema == "warning" %}⚠️ Issues
+          {% else %}❌ Error{% endif %}
+        </span><br>
+
+        Schedule:
+        <span class="status-{{ integrity.schedule }}">
+          {% if integrity.schedule == "ok" %}✅ OK
+          {% elif integrity.schedule == "warning" %}⚠️ Issues
+          {% else %}❌ Error{% endif %}
+        </span><br>
+
+        Results:
+        <span class="status-{{ integrity.results }}">
+          {% if integrity.results == "ok" %}✅ OK
+          {% elif integrity.results == "warning" %}⚠️ Issues
+          {% else %}❌ Error{% endif %}
+        </span>
+      </p>
+      <p><a href="/admin/integrity" class="btn btn-primary">View Full Integrity Dashboard</a></p>
+    </section>
+
+    <!-- ✅ Phase diagnostics summary widget -->
+    <section class="phase-summary card p-3 mt-3">
+      <h3>Phase Diagnostics</h3>
+      <table class="table table-sm table-bordered mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Phase</th>
+            <th>Expected</th>
+            <th>Actual</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for d in diagnostics %}
+          <tr>
+            <td>{{ d.phase }}</td>
+            <td>{{ d.expected }}</td>
+            <td>{{ d.actual }}</td>
+            <td>
+              {% if d.status == "ok" %}
+                <span class="badge bg-success">✅ OK</span>
+              {% elif d.status == "warning" %}
+                <span class="badge bg-warning text-dark">⚠️ Mismatch</span>
+              {% elif d.status == "missing" %}
+                <span class="badge bg-danger">❌ Missing</span>
+              {% elif d.status == "extra" %}
+                <span class="badge bg-info">➕ Extra</span>
+              {% else %}
+                <span class="badge bg-secondary">Unknown</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p class="mt-2">
+        <a href="/matches/diagnostic" class="btn btn-outline-primary btn-sm">View Full Diagnostics</a>
+        <a href="/matches/diagnostic/export" class="btn btn-outline-secondary btn-sm">Export CSV</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="app-footer mt-4">
+    <p>&copy; {{ current_year }} LOGA CMS</p>
+  </footer>
+
+  <!-- ✅ Global UI helpers -->
+  <script src="{{ url_for('static', filename='js/ui.js') }}"></script>
+</body>
+</html>

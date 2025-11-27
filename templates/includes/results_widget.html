@@ -1,0 +1,47 @@
+<!-- LOGA CMS - Results Dashboard Widget -->
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">🏆 Results Highlights</h5>
+    <a href="{{ url_for('results.show_results') }}" class="btn btn-sm btn-outline-light">
+      View Full Results →
+    </a>
+  </div>
+  <div class="card-body">
+    {% if data and data|length > 0 %}
+      {% for group_data in data %}
+        <div class="mb-3">
+          <h6 class="fw-bold">{{ group_data.group.label or "Group" }}</h6>
+          <ul class="list-group list-group-flush">
+            {% for row in group_data.results[:3] %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                  {{ row.athlete.name }}
+                  {% if row.athlete.photo_filename %}
+                    <img src="{{ url_for('static', filename='images/athletes/' ~ row.athlete.photo_filename) }}"
+                         alt="{{ row.athlete.name }}" width="28"
+                         style="vertical-align:middle;border-radius:50%;margin-left:6px">
+                  {% endif %}
+                </div>
+                <span>
+                  {% if row.medal == "Gold" %}
+                    🥇 <span class="text-warning fw-bold">Gold</span>
+                  {% elif row.medal == "Silver" %}
+                    🥈 <span class="text-secondary fw-bold">Silver</span>
+                  {% elif row.medal == "Bronze" %}
+                    🥉 <span class="text-danger fw-bold">Bronze</span>
+                  {% else %}
+                    —
+                  {% endif %}
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="alert alert-info mb-0">
+        No results available yet.
+      </div>
+    {% endif %}
+  </div>
+</div>

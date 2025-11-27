@@ -1,0 +1,217 @@
+/*
+LOGA CMS - Matches Page Stylesheet (static/css/matches.css)
+Provides layout, table styling, controls, card design, medal highlights,
+responsive tweaks, and dark mode for matches listing and diagnostics.
+*/
+
+/* --- Matches Page Layout --- */
+.matches-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.matches-container h1,
+.matches-diagnostic-container h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #222;
+}
+
+/* --- Table Styling --- */
+.matches-table,
+.matches-diagnostic-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.matches-table th,
+.matches-table td,
+.matches-diagnostic-container th,
+.matches-diagnostic-container td {
+  border: 1px solid #ccc;
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+}
+
+.matches-table th,
+.matches-diagnostic-container th {
+  background: #f2f2f2;
+  font-weight: bold;
+}
+
+.matches-table tr:nth-child(even),
+.matches-diagnostic-container tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.matches-table tr:hover,
+.matches-diagnostic-container tr:hover {
+  background: #e6f2ff;
+}
+
+/* --- Controls --- */
+.controls {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  margin: 0.3rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  background: #eee;
+  color: #333;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: #ddd;
+}
+
+.btn.primary {
+  background: #0066cc;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #004c99;
+}
+
+.btn.danger {
+  background: #cc0000;
+  color: #fff;
+}
+
+.btn.danger:hover {
+  background: #990000;
+}
+
+/* --- Card Styling --- */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card-header {
+  background-color: #0066cc;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+/* --- Medal Highlights --- */
+.medal-gold {
+  color: #d4af37;
+  font-weight: bold;
+}
+
+.medal-silver {
+  color: #c0c0c0;
+  font-weight: bold;
+}
+
+.medal-bronze {
+  color: #cd7f32;
+  font-weight: bold;
+}
+
+/* --- Responsive Tweaks --- */
+@media (max-width: 768px) {
+  .matches-container {
+    padding: 0.5rem;
+  }
+  .matches-table th,
+  .matches-table td,
+  .matches-diagnostic-container th,
+  .matches-diagnostic-container td {
+    font-size: 0.85rem;
+    padding: 0.4rem;
+  }
+  .btn {
+    font-size: 0.8rem;
+    min-width: 60px;
+  }
+}
+
+/* --- Dark Mode Variant --- */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode .matches-container h1,
+body.dark-mode .matches-diagnostic-container h2 {
+  color: #e0e0e0;
+}
+
+body.dark-mode .matches-table th,
+body.dark-mode .matches-diagnostic-container th {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+
+body.dark-mode .matches-table td,
+body.dark-mode .matches-diagnostic-container td {
+  background: #1e1e1e;
+  color: #e0e0e0;
+}
+
+body.dark-mode .matches-table tr:nth-child(even),
+body.dark-mode .matches-diagnostic-container tr:nth-child(even) {
+  background: #2a2a2a;
+}
+
+body.dark-mode .matches-table tr:hover,
+body.dark-mode .matches-diagnostic-container tr:hover {
+  background: #333;
+}
+
+body.dark-mode .card {
+  background: #1e1e1e;
+  border: 1px solid #444;
+}
+
+body.dark-mode .card-header {
+  background-color: #333;
+  color: #e0e0e0;
+}
+
+body.dark-mode .btn {
+  background: #333;
+  color: #e0e0e0;
+}
+
+body.dark-mode .btn:hover {
+  background: #444;
+}
+
+body.dark-mode .btn.primary {
+  background: #1565c0;
+}
+
+body.dark-mode .btn.primary:hover {
+  background: #0d47a1;
+}
+
+body.dark-mode .btn.danger {
+  background: #c62828;
+}
+
+body.dark-mode .btn.danger:hover {
+  background: #8e0000;
+}

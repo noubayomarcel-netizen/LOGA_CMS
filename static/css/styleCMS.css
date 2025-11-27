@@ -1,0 +1,248 @@
+/*
+LOGA CMS - Global Stylesheet (static/css/styleCMS.css)
+Provides consistent layout, typography, tables, cards, alerts, buttons,
+and dark mode across all CMS modules.
+*/
+
+/* --- Base Layout --- */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+/* --- Headings --- */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+/* --- Tables --- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  border: 1px solid #ccc;
+  padding: 0.6rem 0.8rem;
+  text-align: center;
+}
+
+.table th {
+  background: #f2f2f2;
+  font-weight: bold;
+}
+
+.table tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.table tr:hover {
+  background: #e6f2ff;
+}
+
+/* --- Cards --- */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.card-header {
+  background-color: #0066cc;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.card-body {
+  padding: 1rem;
+}
+
+/* --- Alerts --- */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.alert-info {
+  background-color: #e6f2ff;
+  border: 1px solid #99ccff;
+  color: #004c99;
+}
+
+.alert-danger {
+  background-color: #ffe6e6;
+  border: 1px solid #ff9999;
+  color: #990000;
+}
+
+.alert-success {
+  background-color: #e6ffe6;
+  border: 1px solid #99ff99;
+  color: #006600;
+}
+
+/* --- Buttons --- */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  margin: 0.3rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  background: #eee;
+  color: #333;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: #ddd;
+}
+
+.btn-primary {
+  background: #0066cc;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #004c99;
+}
+
+.btn-danger {
+  background: #cc0000;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #990000;
+}
+
+.btn-success {
+  background: #28a745;
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #1e7e34;
+}
+
+/* --- Badges --- */
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+
+.badge.bg-success { background-color: #28a745; color: #fff; }
+.badge.bg-warning { background-color: #ffc107; color: #000; }
+.badge.bg-danger { background-color: #dc3545; color: #fff; }
+.badge.bg-info { background-color: #17a2b8; color: #000; }
+.badge.bg-secondary { background-color: #6c757d; color: #fff; }
+
+/* --- Responsive Tweaks --- */
+@media (max-width: 768px) {
+  .container {
+    padding: 0.5rem;
+  }
+  .table th,
+  .table td {
+    font-size: 0.85rem;
+    padding: 0.4rem;
+  }
+  .btn {
+    font-size: 0.8rem;
+    min-width: 60px;
+  }
+}
+
+/* --- Dark Mode --- */
+body.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: #e0e0e0;
+}
+
+body.dark-mode .table th {
+  background: #2a2a2a;
+  color: #e0e0e0;
+}
+
+body.dark-mode .table td {
+  background: #1e1e1e;
+  color: #e0e0e0;
+}
+
+body.dark-mode .table tr:nth-child(even) {
+  background: #2a2a2a;
+}
+
+body.dark-mode .table tr:hover {
+  background: #333;
+}
+
+body.dark-mode .card {
+  background: #1e1e1e;
+  border: 1px solid #444;
+}
+
+body.dark-mode .card-header {
+  background-color: #333;
+  color: #e0e0e0;
+}
+
+body.dark-mode .btn {
+  background: #333;
+  color: #e0e0e0;
+}
+
+body.dark-mode .btn:hover {
+  background: #444;
+}
+
+body.dark-mode .btn-primary {
+  background: #1565c0;
+}
+
+body.dark-mode .btn-primary:hover {
+  background: #0d47a1;
+}
+
+body.dark-mode .btn-danger {
+  background: #c62828;
+}
+
+body.dark-mode .btn-danger:hover {
+  background: #8e0000;
+}
+
+body.dark-mode .btn-success {
+  background: #2e7d32;
+}
+
+body.dark-mode .btn-success:hover {
+  background: #1b5e20;
+}

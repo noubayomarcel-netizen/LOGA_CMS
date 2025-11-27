@@ -1,0 +1,24 @@
+# Core framework
+Flask==3.0.0
+Werkzeug==3.0.1
+Jinja2==3.1.3
+itsdangerous==2.1.2
+click==8.3.1
+blinker==1.9.0
+
+# Database + ORM
+SQLAlchemy==2.0.44
+Flask-SQLAlchemy==3.1.1
+greenlet==3.2.4
+typing_extensions==4.15.0
+
+# Migrations
+alembic==1.17.2
+Mako==1.3.10
+Flask-Migrate==4.1.0
+
+# Excel export
+XlsxWriter==3.2.9
+
+# Optional utilities
+colorama==0.4.6

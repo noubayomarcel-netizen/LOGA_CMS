@@ -1,0 +1,74 @@
+{% extends "baseCMS.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white fw-bold">
+      🎯 Referee Control Panel — Match #{{ match.id }}
+    </div>
+    <div class="card-body">
+      <!-- Match metadata -->
+      <p><strong>Phase:</strong> {{ match.phase or "Unassigned" }}</p>
+      <p>
+        <strong>Status:</strong>
+        {% if match.status == "complete" %}
+          <span class="badge bg-success">Complete</span>
+        {% elif match.status == "pending" %}
+          <span class="badge bg-warning text-dark">Pending</span>
+        {% else %}
+          <span class="badge bg-secondary">Scheduled</span>
+        {% endif %}
+      </p>
+
+      <!-- Score summary -->
+      <div class="mb-3">
+        <p><strong>Scores:</strong></p>
+        <ul class="list-group list-group-flush">
+          {% if match.athlete_red %}
+            <li class="list-group-item">
+              {{ match.athlete_red.name }} (Red) — {{ match.red_score or 0 }} pts
+            </li>
+          {% endif %}
+          {% if match.athlete_blue %}
+            <li class="list-group-item">
+              {{ match.athlete_blue.name }} (Blue) — {{ match.blue_score or 0 }} pts
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <!-- ✅ Outcome selection form -->
+      <form method="POST" class="mt-3">
+        <div class="form-group mb-3">
+          <label for="winner_id" class="form-label">Select Outcome</label>
+          <select id="winner_id" name="winner_id" class="form-select" required>
+            {% if match.athlete_red %}
+              <option value="{{ match.athlete_red.id }}">{{ match.athlete_red.name }} (Red)</option>
+            {% endif %}
+            {% if match.athlete_blue %}
+              <option value="{{ match.athlete_blue.id }}">{{ match.athlete_blue.name }} (Blue)</option>
+            {% endif %}
+            <!-- ✅ Draw option -->
+            <option value="draw">⚖️ Mark as Draw</option>
+            <!-- ✅ Disqualification options -->
+            {% if match.athlete_red %}
+              <option value="dq_red">❌ Disqualify {{ match.athlete_red.name }} (Red)</option>
+            {% endif %}
+            {% if match.athlete_blue %}
+              <option value="dq_blue">❌ Disqualify {{ match.athlete_blue.name }} (Blue)</option>
+            {% endif %}
+          </select>
+        </div>
+        <div class="d-flex">
+          <button type="submit" class="btn btn-success">
+            ✅ Confirm Result
+          </button>
+          <a href="{{ url_for('matches.matches_home') }}" class="btn btn-secondary ms-2">
+            ↩ Back to Matches
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

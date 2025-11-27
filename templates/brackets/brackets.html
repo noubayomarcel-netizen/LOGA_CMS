@@ -1,0 +1,133 @@
+{% extends "baseCMS.html" %}
+{% block title %}Brackets{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <!-- Header -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <h2 class="card-title mb-0">Brackets</h2>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="{{ url_for('matches.matches_home') }}">Go to Matches</a>
+        <form method="post" action="{{ url_for('brackets.brackets_generate') }}" class="d-inline">
+          <button class="btn btn-outline-success">Generate</button>
+        </form>
+        <form method="post" action="{{ url_for('brackets.brackets_regenerate') }}" class="d-inline">
+          <button class="btn btn-outline-warning">Regenerate</button>
+        </form>
+        <form method="post" action="{{ url_for('results.export_csv') }}" class="d-inline">
+          <button class="btn btn-outline-secondary">⬇️ Export CSV</button>
+        </form>
+        <form method="post" action="{{ url_for('results.export_excel') }}" class="d-inline">
+          <button class="btn btn-outline-dark">📊 Export Excel</button>
+        </form>
+        <form method="post" action="{{ url_for('brackets.lock') }}" class="d-inline">
+          <button class="btn btn-outline-danger">🔒 Lock Brackets</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Groups Grid -->
+  <div class="row">
+    {% for g, matches in items %}
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span>{{ g.label or "Group" }} — {{ g.comp_type.replace('_',' ') if g.comp_type else "Competition" }}</span>
+            <form method="post" action="{{ url_for('grouping.set_comp_type', group_id=g.id) }}" class="d-flex gap-2">
+              <select name="comp_type" class="form-select form-select-sm">
+                <option value="round_robin" {% if g.comp_type=='round_robin' %}selected{% endif %}>Round robin</option>
+                <option value="elimination" {% if g.comp_type=='elimination' %}selected{% endif %}>Direct elimination</option>
+              </select>
+              <button class="btn btn-sm btn-outline-secondary">Set</button>
+            </form>
+          </div>
+          <ul class="list-group list-group-flush">
+            {% for m, a, b in matches %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>
+                  [{{ m.round_name or "Round" }}] 
+                  <strong class="text-danger">{{ a.name if a else "BYE" }}</strong>
+                  vs
+                  <strong class="text-primary">{{ b.name if b else "BYE" }}</strong>
+                </span>
+                <div class="btn-group btn-group-sm">
+                  <a href="{{ url_for('score.scoreboard_match', match_id=m.id) }}" class="btn btn-outline-primary">
+                    Open Scoreboard
+                  </a>
+                  <form method="post" action="{{ url_for('matches.renumber') }}" class="d-inline">
+                    <button class="btn btn-outline-secondary">Re-number</button>
+                  </form>
+                  <!-- Edit Result triggers modal -->
+                  <button type="button" class="btn btn-outline-warning"
+                          data-bs-toggle="modal" data-bs-target="#editResultModal{{ m.id }}">
+                    Edit Result
+                  </button>
+                  <form method="post" action="{{ url_for('matches.delete_match', match_id=m.id) }}" 
+                        class="d-inline" onsubmit="return confirm('Delete this match?')">
+                    <button class="btn btn-outline-danger">Delete</button>
+                  </form>
+                </div>
+              </li>
+
+              <!-- Modal for editing match result -->
+              <div class="modal fade" id="editResultModal{{ m.id }}" tabindex="-1" 
+                   aria-labelledby="editResultLabel{{ m.id }}" aria-hidden="true">
+                <div class="modal-dialog">
+                  <div class="modal-content">
+                    <form method="post" action="{{ url_for('matches.edit_result', match_id=m.id) }}">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="editResultLabel{{ m.id }}">Edit Result — Match #{{ m.id }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                      </div>
+                      <div class="modal-body">
+                        <div class="mb-3">
+                          <label class="form-label">Red Athlete Score</label>
+                          <input type="number" name="red_score" class="form-control" value="{{ m.red_score or 0 }}">
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Blue Athlete Score</label>
+                          <input type="number" name="blue_score" class="form-control" value="{{ m.blue_score or 0 }}">
+                        </div>
+                        <div class="mb-3">
+                          <label class="form-label">Winner</label>
+                          <select name="winner_id" class="form-select">
+                            {% if a %}
+                              <option value="{{ a.id }}" {% if m.winner_id == a.id %}selected{% endif %}>{{ a.name }} (Red)</option>
+                            {% endif %}
+                            {% if b %}
+                              <option value="{{ b.id }}" {% if m.winner_id == b.id %}selected{% endif %}>{{ b.name }} (Blue)</option>
+                            {% endif %}
+                          </select>
+                        </div>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <!-- Integrity Summary -->
+  <div class="card mt-4 shadow-sm">
+    <div class="card-header bg-dark text-white">Integrity Summary</div>
+    <div class="card-body">
+      <p>
+        <strong>Schema:</strong> {{ integrity.schema }} |
+        <strong>Schedule:</strong> {{ integrity.schedule }} |
+        <strong>Results:</strong> {{ integrity.results }}
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

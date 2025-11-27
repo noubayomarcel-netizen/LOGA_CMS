@@ -1,0 +1,119 @@
+{% extends "baseCMS.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+  <h2 class="mb-4">Admin Dashboard</h2>
+
+  <!-- ✅ Summary Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Athletes</h5>
+          <p class="display-6 fw-bold">{{ stats.athletes or 0 }}</p>
+          <a href="{{ url_for('athletes.list_athletes') }}" class="btn btn-outline-primary btn-sm">Manage</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Groups</h5>
+          <p class="display-6 fw-bold">{{ stats.groups or 0 }}</p>
+          <a href="{{ url_for('groups.list_groups') }}" class="btn btn-outline-primary btn-sm">Organize</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Brackets</h5>
+          <p class="display-6 fw-bold">{{ stats.brackets or 0 }}</p>
+          <a href="{{ url_for('brackets.brackets_home') }}" class="btn btn-outline-primary btn-sm">Generate</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-center shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Matches</h5>
+          <p class="display-6 fw-bold">{{ stats.matches or 0 }}</p>
+          <a href="{{ url_for('matches.matches_home') }}" class="btn btn-outline-primary btn-sm">View</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Integrity Summary -->
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header bg-dark text-white">System Integrity</div>
+    <div class="card-body">
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+          Schema:
+          {% if integrity.schema == "ok" %}
+            <span class="status-ok">✅ OK</span>
+          {% elif integrity.schema == "warning" %}
+            <span class="status-warning">⚠️ Issues</span>
+          {% else %}
+            <span class="status-error">❌ Error</span>
+          {% endif %}
+        </li>
+        <li class="list-group-item">
+          Schedule:
+          {% if integrity.schedule == "ok" %}
+            <span class="status-ok">✅ OK</span>
+          {% elif integrity.schedule == "warning" %}
+            <span class="status-warning">⚠️ Issues</span>
+          {% else %}
+            <span class="status-error">❌ Error</span>
+          {% endif %}
+        </li>
+        <li class="list-group-item">
+          Results:
+          {% if integrity.results == "ok" %}
+            <span class="status-ok">✅ OK</span>
+          {% elif integrity.results == "warning" %}
+            <span class="status-warning">⚠️ Issues</span>
+          {% else %}
+            <span class="status-error">❌ Error</span>
+          {% endif %}
+        </li>
+      </ul>
+      <div class="mt-3">
+        <a href="{{ url_for('matches.diagnostic') }}" class="btn btn-outline-primary btn-sm">View Diagnostics</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Results Widgets -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      {% include "results/widget.html" %}
+    </div>
+    <div class="col-md-6">
+      {% include "results/summary_widget.html" %}
+    </div>
+  </div>
+
+  <!-- ✅ Quick Links -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">Quick Access</div>
+    <div class="card-body">
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('athletes.list_athletes') }}" class="btn btn-outline-dark">Manage Registrations</a>
+        <a href="{{ url_for('groups.list_groups') }}" class="btn btn-outline-dark">Organize Groups</a>
+        <a href="{{ url_for('brackets.brackets_home') }}" class="btn btn-outline-dark">Generate Brackets</a>
+        <a href="{{ url_for('matches.matches_home') }}" class="btn btn-outline-dark">Match Engine</a>
+        <a href="{{ url_for('score.score_home') }}" class="btn btn-outline-dark">Scorekeeping</a>
+        <a href="{{ url_for('results.results_home') }}" class="btn btn-outline-dark">View Results</a>
+        <a href="{{ url_for('results.export_csv') }}" class="btn btn-outline-success">⬇️ Export CSV</a>
+        <a href="{{ url_for('results.export_excel') }}" class="btn btn-outline-primary">📊 Export Excel</a>
+        <a href="{{ url_for('referee.referee_panel', match_id=1) }}" class="btn btn-outline-danger">🎯 Referee Panel</a>
+        <a href="{{ url_for('home.home_page') }}" class="btn btn-outline-secondary">System Settings</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
